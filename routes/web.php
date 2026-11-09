@@ -169,8 +169,12 @@ Route::prefix('/admin')->middleware(['auth', 'role:admin|manager|editor'])->name
         Route::post('/trips', [TripController::class, 'store'])->name('trips.store');
         Route::put('/trips/{trip}', [TripController::class, 'update'])->name('trips.update');
         Route::delete('/trips/{trip}', [TripController::class, 'destroy'])->name('trips.destroy');
-        Route::get('/trips/export', [TripExportController::class, 'index'])->name('trips.export.index');
-        Route::get('/trips/export/download', [TripExportController::class, 'export'])->name('trips.export.download');
+        Route::get('/trips/export', [TripExportController::class, 'index'])
+            ->middleware('can:viewAny,App\Models\Trip')
+            ->name('trips.export.index');
+        Route::get('/trips/export/download', [TripExportController::class, 'export'])
+            ->middleware('can:viewAny,App\Models\Trip')
+            ->name('trips.export.download');
 
         Route::patch('/trips/{trip}/confirm', [TripReviewController::class, 'confirm'])->name('trips.confirm');
         Route::patch('/trips/{trip}/reject', [TripReviewController::class, 'reject'])->name('trips.reject');

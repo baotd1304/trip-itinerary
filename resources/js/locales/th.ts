@@ -625,6 +625,26 @@ export default {
             trips_not_reviewable:
                 'มีทริปอย่างน้อยหนึ่งรายการที่ไม่ได้อยู่ระหว่างรอการตรวจสอบแล้ว',
         },
+        policy: {
+            permissionDenied: 'คุณไม่มีสิทธิ์ดำเนินการนี้',
+            inactiveUser: 'บัญชีของคุณไม่ได้เปิดใช้งานในขณะนี้',
+            tripNotVisible: 'คุณไม่มีสิทธิ์ดูทริปนี้',
+            notTripDriver: 'คุณไม่ใช่คนขับของทริปนี้',
+            confirmedTripCannotBeEdited:
+                'ทริปนี้ได้รับการยืนยันแล้ว โปรดส่งคำขอปลดล็อกเพื่อแก้ไข',
+            tripNotEditable: 'ไม่สามารถแก้ไขทริปในสถานะปัจจุบันได้',
+            confirmedTripCannotBeDeleted: 'ทริปที่ยืนยันแล้วไม่สามารถลบได้',
+            tripNotDeletable:
+                'ลบได้เฉพาะทริปที่อยู่ระหว่างรอการตรวจสอบเท่านั้น',
+            tripMustBeConfirmedToRequestReopen:
+                'ส่งคำขอปลดล็อกได้เฉพาะทริปที่ได้รับการยืนยันแล้ว',
+            reopenRequestPending: 'มีคำขอปลดล็อกทริปนี้ที่รอการตรวจสอบอยู่แล้ว',
+            notTripAdvisor: 'คุณไม่ใช่ที่ปรึกษาที่รับผิดชอบทริปนี้',
+            tripNotReviewable: 'ทริปนี้ไม่ได้อยู่ในสถานะรอการตรวจสอบ',
+            requestNotVisible: 'คุณไม่มีสิทธิ์ดูคำขอปลดล็อกนี้',
+            notRequestOwner: 'คุณไม่ได้เป็นผู้สร้างคำขอนี้',
+            requestNotPending: 'คำขอนี้ได้รับการดำเนินการแล้ว',
+        },
 
         detail: {
             generalInfo: 'ข้อมูลทริป',

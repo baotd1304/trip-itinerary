@@ -642,6 +642,28 @@ export default {
             trips_not_reviewable:
                 'Một hoặc nhiều chuyến không còn ở trạng thái chờ duyệt.',
         },
+        policy: {
+            permissionDenied: 'Bạn không có quyền thực hiện thao tác này.',
+            inactiveUser: 'Tài khoản của bạn hiện không hoạt động.',
+            tripNotVisible: 'Bạn không có quyền xem chuyến đi này.',
+            notTripDriver: 'Bạn không phải tài xế của chuyến đi này.',
+            confirmedTripCannotBeEdited:
+                'Chuyến đã được xác nhận. Vui lòng gửi yêu cầu mở khóa để chỉnh sửa.',
+            tripNotEditable:
+                'Không thể chỉnh sửa chuyến ở trạng thái hiện tại.',
+            confirmedTripCannotBeDeleted:
+                'Chuyến đã được xác nhận và không thể xóa.',
+            tripNotDeletable: 'Chỉ có thể xóa chuyến ở trạng thái chờ duyệt.',
+            tripMustBeConfirmedToRequestReopen:
+                'Chỉ có thể gửi yêu cầu mở khóa cho chuyến đã được xác nhận.',
+            reopenRequestPending:
+                'Đã có yêu cầu mở khóa đang chờ duyệt cho chuyến này.',
+            notTripAdvisor: 'Bạn không phải cố vấn phụ trách chuyến đi này.',
+            tripNotReviewable: 'Chuyến đi này không ở trạng thái chờ duyệt.',
+            requestNotVisible: 'Bạn không có quyền xem yêu cầu mở khóa này.',
+            notRequestOwner: 'Bạn không phải người tạo yêu cầu này.',
+            requestNotPending: 'Yêu cầu này đã được xử lý trước đó.',
+        },
 
         detail: {
             generalInfo: 'Thông tin chuyến đi',

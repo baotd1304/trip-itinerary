@@ -73,6 +73,12 @@ class RolePermissionSeeder extends Seeder
             'trips.review',
         ];
 
+        $tripReopenRequestPermissions = [
+            'trip-reopen-requests.view',
+            'trip-reopen-requests.review',
+            'trip-reopen-requests.cancel',
+        ];
+
         $viewPermissions = [
             'dashboard.view',
             'setting.view',
@@ -84,6 +90,7 @@ class RolePermissionSeeder extends Seeder
             $carPermissions,
             $expensePermissions,
             $tripPermissions,
+            $tripReopenRequestPermissions,
             $viewPermissions
         );
         foreach ($permissions as $permission) {
@@ -104,6 +111,7 @@ class RolePermissionSeeder extends Seeder
             'trips.request-reopen',
             'trips.review-reopen',
             'trips.review',
+            ...$tripReopenRequestPermissions,
             'users.view-any',
             'users.view',
             'users.create',
@@ -123,6 +131,8 @@ class RolePermissionSeeder extends Seeder
             'trips.view',
             'trips.review-reopen',
             'trips.review',
+            'trip-reopen-requests.view',
+            'trip-reopen-requests.review',
         ]);
         $driver = Role::findOrCreate('driver', 'web');
         $driver->syncPermissions([
@@ -130,6 +140,8 @@ class RolePermissionSeeder extends Seeder
             'trips.create',
             'trips.update',
             'trips.request-reopen',
+            'trip-reopen-requests.view',
+            'trip-reopen-requests.cancel',
         ]);
 
         $editor = Role::findOrCreate('editor', 'web');
@@ -140,6 +152,8 @@ class RolePermissionSeeder extends Seeder
             'trips.create',
             'trips.update',
             'trips.request-reopen',
+            'trip-reopen-requests.view',
+            'trip-reopen-requests.cancel',
         ]);
         $partner = Role::findOrCreate('partner', 'web');
         $partner->syncPermissions([

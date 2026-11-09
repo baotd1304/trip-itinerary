@@ -640,6 +640,28 @@ export default {
             trips_not_reviewable:
                 'One or more trips are no longer awaiting review.',
         },
+        policy: {
+            permissionDenied: 'You are not allowed to perform this action.',
+            inactiveUser: 'Your account is currently inactive.',
+            tripNotVisible: 'You are not allowed to view this trip.',
+            notTripDriver: 'You are not the driver of this trip.',
+            confirmedTripCannotBeEdited:
+                'This trip is confirmed. Submit an unlock request to edit it.',
+            tripNotEditable: 'This trip cannot be edited in its current state.',
+            confirmedTripCannotBeDeleted:
+                'This trip is confirmed and cannot be deleted.',
+            tripNotDeletable: 'Only trips awaiting review can be deleted.',
+            tripMustBeConfirmedToRequestReopen:
+                'Unlock requests can only be sent for confirmed trips.',
+            reopenRequestPending:
+                'There is already a pending unlock request for this trip.',
+            notTripAdvisor: 'You are not the advisor assigned to this trip.',
+            tripNotReviewable: 'This trip is not awaiting review.',
+            requestNotVisible:
+                'You are not allowed to view this unlock request.',
+            notRequestOwner: 'You did not create this request.',
+            requestNotPending: 'This request has already been processed.',
+        },
 
         detail: {
             generalInfo: 'Trip information',
