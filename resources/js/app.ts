@@ -12,7 +12,7 @@ import 'vue-sonner/style.css';
 import { i18n } from './i18n';
 import 'flag-icons/css/flag-icons.min.css';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Trip Iti';
 
 /** Các page dùng ClientLayout (public site) */
 const CLIENT_PAGES = ['Home', 'About', 'Contact', 'Pricing', 'Faq'];
