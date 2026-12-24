@@ -58,6 +58,8 @@ export default {
         logIn: 'Đăng nhập',
         register: 'Đăng ký',
         toggleAppearance: 'Đổi giao diện sáng/tối',
+        installPwa: 'Cài đặt ứng dụng',
+        installIosInstructions: 'Nhấn nút Chia sẻ trên Safari, sau đó chọn "Thêm vào màn hình chính".',
         adminDashboard: 'Trang quản trị',
         settings: 'Cài đặt',
         logOut: 'Đăng xuất',

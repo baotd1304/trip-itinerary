@@ -56,6 +56,8 @@ export default {
         logIn: 'Log in',
         register: 'Register',
         toggleAppearance: 'Toggle light/dark appearance',
+        installPwa: 'Install app',
+        installIosInstructions: 'Tap Share in Safari, then choose "Add to Home Screen".',
         adminDashboard: 'Admin dashboard',
         settings: 'Settings',
         logOut: 'Log out',

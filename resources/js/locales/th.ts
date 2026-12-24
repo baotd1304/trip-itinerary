@@ -56,6 +56,8 @@ export default {
         logIn: 'เข้าสู่ระบบ',
         register: 'สมัครสมาชิก',
         toggleAppearance: 'สลับธีมสว่าง/มืด',
+        installPwa: 'ติดตั้งแอป',
+        installIosInstructions: 'แตะปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"',
         adminDashboard: 'แดชบอร์ดผู้ดูแลระบบ',
         settings: 'การตั้งค่า',
         logOut: 'ออกจากระบบ',
