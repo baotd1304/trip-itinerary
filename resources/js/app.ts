@@ -12,7 +12,7 @@ import 'vue-sonner/style.css';
 import { i18n } from './i18n';
 import 'flag-icons/css/flag-icons.min.css';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Trip Iti';
 
 /** Các page dùng ClientLayout (public site) */
 const CLIENT_PAGES = ['Home', 'About', 'Contact', 'Pricing', 'Faq'];
@@ -70,3 +70,11 @@ initializeTheme();
 
 // This will listen for flash toast data from the server...
 initializeFlashToast();
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((error) => {
+            console.error('Unable to register the PWA service worker.', error);
+        });
+    });
+}

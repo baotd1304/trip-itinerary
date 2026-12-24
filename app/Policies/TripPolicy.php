@@ -8,116 +8,139 @@ use Illuminate\Auth\Access\Response;
 
 class TripPolicy
 {
-    /** Admin toàn quyền */
-    public function before(User $user, string $ability): ?bool
+    private const PERMISSIONS = [
+        'viewAny' => 'trips.view-any',
+        'view' => 'trips.view',
+        'create' => 'trips.create',
+        'update' => 'trips.update',
+        'delete' => 'trips.delete',
+        'requestReopen' => 'trips.request-reopen',
+        'reviewReopen' => 'trips.review-reopen',
+        'review' => 'trips.review',
+    ];
+
+    public function before(User $user, string $ability): Response|bool|null
     {
         if (! $user->is_active) {
-            return false;
+            return Response::deny('trip.policy.inactiveUser');
         }
 
         return $user->hasRole('admin') ? true : null;
     }
 
-    public function viewAny(User $user): bool
+    private function hasPermission(User $user, string $ability): bool
     {
-        return $user->hasAnyRole(['driver', 'advisor', 'manager', 'editor']);
+        return isset(self::PERMISSIONS[$ability])
+            && $user->can(self::PERMISSIONS[$ability]);
     }
 
-    public function view(User $user, Trip $trip): bool
+    public function viewAny(User $user): Response
     {
-        return $trip->driver_id === $user->id || $trip->advisor_id === $user->id;      //chi các user là driver hoặc advisor của chuyến đi mới được xem
+        return $this->hasPermission($user, 'viewAny')
+            ? Response::allow()
+            : Response::deny('trip.policy.permissionDenied');
     }
 
-    // create: driver, editor, manager được phép tạo chuyến đi
-    public function create(User $user): bool
+    public function view(User $user, Trip $trip): Response
     {
-        return $user->hasAnyRole(['driver', 'editor', 'manager']);
+        if (! $this->hasPermission($user, 'view')) {
+            return Response::deny('trip.policy.permissionDenied');
+        }
+
+        return $trip->driver_id === $user->id || $trip->advisor_id === $user->id
+            ? Response::allow()
+            : Response::deny('trip.policy.tripNotVisible');
     }
 
-    /* ---------- Driver sửa: chỉ khi editing hoặc rejected ---------- */
+    public function create(User $user): Response
+    {
+        return $this->hasPermission($user, 'create')
+            ? Response::allow()
+            : Response::deny('trip.policy.permissionDenied');
+    }
+
     public function update(User $user, Trip $trip): Response
     {
-        if (! $user->hasAnyRole(['driver','editor', 'manager'])) {
-            return Response::deny('Chỉ tài xế hoặc quản trị viên mới được chỉnh sửa chuyến đi.');
+        if (! $this->hasPermission($user, 'update')) {
+            return Response::deny('trip.policy.permissionDenied');
         }
+
         if ($trip->driver_id !== $user->id) {
-            return Response::deny('Bạn không phải tài xế của chuyến đi này.');
+            return Response::deny('trip.policy.notTripDriver');
         }
+
         return match ($trip->status) {
             Trip::STATUS_PENDING, Trip::STATUS_EDITING, Trip::STATUS_REJECTED => Response::allow(),
-
             Trip::STATUS_CONFIRMED => Response::deny(
-                'Chuyến đã được xác nhận. Vui lòng gửi yêu cầu mở khoá để được chỉnh sửa.'
+                'trip.policy.confirmedTripCannotBeEdited'
             ),
-
-            default => Response::deny('Không thể chỉnh sửa chuyến ở trạng thái hiện tại.'),
+            default => Response::deny('trip.policy.tripNotEditable'),
         };
     }
 
-    /* ---------- Driver xoá: chỉ khi pending ---------- */
     public function delete(User $user, Trip $trip): Response
     {
-        if (! $user->hasRole('driver')) {
-            return Response::deny('Chỉ tài xế hoặc quản trị viên mới được xoá chuyến.');
+        if (! $this->hasPermission($user, 'delete')) {
+            return Response::deny('trip.policy.permissionDenied');
         }
 
         if ($trip->driver_id !== $user->id) {
-            return Response::deny('Bạn không phải tài xế của chuyến này.');
+            return Response::deny('trip.policy.notTripDriver');
         }
 
         if ($trip->status === Trip::STATUS_CONFIRMED) {
-            return Response::deny('Chuyến đã được xác nhận, không thể xoá.');
+            return Response::deny('trip.policy.confirmedTripCannotBeDeleted');
         }
 
         return $trip->isDriverDeletable()
             ? Response::allow()
-            : Response::deny('Chỉ có thể xoá khi chuyến ở trạng thái "pending".');
+            : Response::deny('trip.policy.tripNotDeletable');
     }
 
-    /* ---------- Driver GỬI yêu cầu mở khoá ---------- */
     public function requestReopen(User $user, Trip $trip): Response
     {
-        if (! $user->hasRole('driver') || $trip->driver_id !== $user->id) {
-            return Response::deny('Chỉ tài xế của chuyến mới được gửi yêu cầu mở khoá.');
+        if (! $this->hasPermission($user, 'requestReopen')) {
+            return Response::deny('trip.policy.permissionDenied');
+        }
+
+        if ($trip->driver_id !== $user->id) {
+            return Response::deny('trip.policy.notTripDriver');
         }
 
         if (! $trip->canRequestReopen()) {
-            return Response::deny('Chỉ gửi yêu cầu mở khoá cho chuyến đã được xác nhận.');
+            return Response::deny('trip.policy.tripMustBeConfirmedToRequestReopen');
         }
 
         if ($trip->pendingReopenRequest) {
-            return Response::deny('Đã có một yêu cầu mở khoá đang chờ duyệt cho chuyến này.');
+            return Response::deny('trip.policy.reopenRequestPending');
         }
 
         return Response::allow();
     }
 
-    /* ---------- Advisor/Admin DUYỆT yêu cầu mở khoá ---------- */
     public function reviewReopen(User $user, Trip $trip): Response
     {
-        if (! $user->hasRole('advisor')) {
-            return Response::deny('Chỉ cố vấn phụ trách hoặc quản trị viên mới được duyệt yêu cầu.');
+        if (! $this->hasPermission($user, 'reviewReopen')) {
+            return Response::deny('trip.policy.permissionDenied');
         }
 
         return $trip->advisor_id === $user->id
             ? Response::allow()
-            : Response::deny('Bạn không phải cố vấn phụ trách chuyến này.');
+            : Response::deny('trip.policy.notTripAdvisor');
     }
 
-    /* ---------- Advisor confirm / reject chuyến ---------- */
     public function review(User $user, Trip $trip): Response
     {
-        if (! $user->hasRole('advisor')) {
-            return Response::deny('Chỉ cố vấn phụ trách hoặc quản trị viên mới được duyệt chuyến.');
+        if (! $this->hasPermission($user, 'review')) {
+            return Response::deny('trip.policy.permissionDenied');
         }
 
         if ($trip->advisor_id !== $user->id) {
-            return Response::deny('Bạn không phải cố vấn phụ trách chuyến này.');
+            return Response::deny('trip.policy.notTripAdvisor');
         }
 
         return $trip->isReviewable()
             ? Response::allow()
-            : Response::deny('Chuyến này không ở trạng thái chờ duyệt.');
+            : Response::deny('trip.policy.tripNotReviewable');
     }
-
 }

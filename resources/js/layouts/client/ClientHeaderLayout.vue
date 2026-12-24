@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { ChevronDown, Menu, Moon, Sun } from '@lucide/vue';
+import { ChevronDown, Download, Menu, Moon, Sun } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { FunctionalComponent } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -33,6 +33,49 @@ const { getInitials } = useInitials();
 const { appearance, updateAppearance } = useAppearance();
 
 const mobileOpen = ref(false);
+const installPrompt = ref<BeforeInstallPromptEvent | null>(null);
+const isInstalled = ref(
+    window.matchMedia('(display-mode: standalone)').matches
+    || ('standalone' in navigator && Boolean((navigator as Navigator & { standalone?: boolean }).standalone)),
+);
+const isIos = computed(() =>
+    /iphone|ipad|ipod/i.test(navigator.userAgent)
+    && !('standalone' in navigator && Boolean((navigator as Navigator & { standalone?: boolean }).standalone)),
+);
+const canShowInstallButton = computed(() => !isInstalled.value && (Boolean(installPrompt.value) || isIos.value));
+
+interface BeforeInstallPromptEvent extends Event {
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    installPrompt.value = event as BeforeInstallPromptEvent;
+});
+
+window.addEventListener('appinstalled', () => {
+    installPrompt.value = null;
+    isInstalled.value = true;
+});
+
+const installPwa = async () => {
+    if (isIos.value) {
+        window.alert(t('clientLayout.installIosInstructions'));
+        return;
+    }
+
+    if (!installPrompt.value) {
+        return;
+    }
+
+    await installPrompt.value.prompt();
+    const { outcome } = await installPrompt.value.userChoice;
+
+    if (outcome === 'accepted') {
+        installPrompt.value = null;
+    }
+};
 
 interface NavItemWithIcon extends NavItem {
     icon?: FunctionalComponent;
@@ -206,6 +249,16 @@ const toggleAppearance = () => updateAppearance(appearance.value === 'dark' ? 'l
             <div class="ml-auto flex items-center gap-2">
                 <NotificationBell v-if="auth.user" placement="header" />
                 <LocaleSwitcher />
+                <Button
+                    v-if="canShowInstallButton"
+                    variant="ghost"
+                    size="icon"
+                    :aria-label="$t('clientLayout.installPwa')"
+                    :title="$t('clientLayout.installPwa')"
+                    @click="installPwa"
+                >
+                    <Download class="size-5" />
+                </Button>
                 <Button variant="ghost" size="icon" @click="toggleAppearance">
                     <Sun v-if="appearance === 'dark'" class="size-5" />
                     <Moon v-else class="size-5" />

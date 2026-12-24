@@ -6,14 +6,52 @@ use App\Models\TripReopenRequest;
 use App\Models\User;
 use App\Notifications\TripReviewed;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Notification;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    Role::findOrCreate('driver', 'web');
-    Role::findOrCreate('advisor', 'web');
+    $driverRole = Role::findOrCreate('driver', 'web');
+    $advisorRole = Role::findOrCreate('advisor', 'web');
+
+    foreach ([
+        'trips.view-any',
+        'trips.view',
+        'trips.create',
+        'trips.update',
+        'trips.delete',
+        'trips.request-reopen',
+        'trips.review',
+        'trips.review-reopen',
+        'trip-reopen-requests.view',
+        'trip-reopen-requests.review',
+        'trip-reopen-requests.cancel',
+    ] as $permission) {
+        Permission::findOrCreate($permission, 'web');
+    }
+
+    $driverRole->givePermissionTo([
+        'trips.view-any',
+        'trips.view',
+        'trips.create',
+        'trips.update',
+        'trips.delete',
+        'trips.request-reopen',
+        'trip-reopen-requests.view',
+        'trip-reopen-requests.cancel',
+    ]);
+
+    $advisorRole->givePermissionTo([
+        'trips.view-any',
+        'trips.view',
+        'trips.review',
+        'trips.review-reopen',
+        'trip-reopen-requests.view',
+        'trip-reopen-requests.review',
+    ]);
 
     $this->driver = User::factory()
         ->create(['is_active' => true]);
@@ -40,9 +78,63 @@ function makeTrip(string $status): Trip
 
 it('driver không sửa được chuyến confirmed', function () {
     $trip = makeTrip(Trip::STATUS_CONFIRMED);
+    $response = Gate::forUser($this->driver)->inspect('update', $trip);
 
-    expect($this->driver->can('update', $trip))
-        ->toBeFalse();
+    expect($response->denied())->toBeTrue()
+        ->and($response->message())->toBe('trip.policy.confirmedTripCannotBeEdited');
+});
+
+it('từ chối quyền sửa khi người dùng không có permission tương ứng', function () {
+    $trip = makeTrip(Trip::STATUS_EDITING);
+    Role::findByName('driver', 'web')->revokePermissionTo('trips.update');
+
+    $response = Gate::forUser($this->driver)->inspect('update', $trip);
+
+    expect($response->denied())->toBeTrue()
+        ->and($response->message())->toBe('trip.policy.permissionDenied');
+});
+
+it('cho phép xem danh sách chuyến theo permission', function () {
+    expect($this->driver->can('viewAny', Trip::class))->toBeTrue()
+        ->and($this->advisor->can('viewAny', Trip::class))->toBeTrue();
+});
+
+it('từ chối trang xuất chuyến cho người dùng không có quyền xem danh sách', function () {
+    $editor = User::factory()
+        ->create(['is_active' => true])
+        ->assignRole(Role::findOrCreate('editor', 'web'));
+
+    $this->actingAs($editor)
+        ->get(route('admin.trips.export.index'))
+        ->assertForbidden();
+
+    $this->actingAs($editor)
+        ->get(route('admin.trips.export.download', [
+            'month' => now()->format('Y-m'),
+            'car_id' => 1,
+        ]))
+        ->assertForbidden();
+});
+
+it('kiểm tra quyền xem, duyệt và huỷ yêu cầu mở khoá theo permission', function () {
+    $trip = makeTrip(Trip::STATUS_CONFIRMED);
+    $request = TripReopenRequest::query()->create([
+        'trip_id' => $trip->id,
+        'requested_by' => $this->driver->id,
+        'reason' => 'Correct the recorded mileage.',
+        'status' => TripReopenRequest::STATUS_PENDING,
+    ]);
+
+    expect($this->driver->can('view', $request))->toBeTrue()
+        ->and($this->advisor->can('review', $request))->toBeTrue()
+        ->and($this->driver->can('cancel', $request))->toBeTrue();
+
+    Role::findByName('advisor', 'web')->revokePermissionTo('trip-reopen-requests.review');
+
+    $response = Gate::forUser($this->advisor)->inspect('review', $request);
+
+    expect($response->denied())->toBeTrue()
+        ->and($response->message())->toBe('trip.policy.permissionDenied');
 });
 
 it('client trip list reports status counts only for trips visible to the driver', function () {
