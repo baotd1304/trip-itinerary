@@ -60,6 +60,7 @@ export default {
         toggleAppearance: 'Đổi giao diện sáng/tối',
         installPwa: 'Cài đặt ứng dụng',
         installIosInstructions: 'Nhấn nút Chia sẻ trên Safari, sau đó chọn "Thêm vào màn hình chính".',
+        offlineBanner: 'Đang ngoại tuyến - chỉ có dữ liệu đã lưu trong bộ nhớ đệm; thao tác ghi tạm thời không khả dụng.',
         adminDashboard: 'Trang quản trị',
         settings: 'Cài đặt',
         logOut: 'Đăng xuất',

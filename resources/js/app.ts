@@ -78,3 +78,35 @@ if ('serviceWorker' in navigator) {
         });
     });
 }
+
+const showOfflineStatus = (offline: boolean) => {
+    let banner = document.querySelector<HTMLDivElement>('#trip-iti-offline-banner');
+
+    if (!offline) {
+        banner?.remove();
+        return;
+    }
+
+    if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'trip-iti-offline-banner';
+        banner.setAttribute('role', 'status');
+        banner.className = 'fixed inset-x-0 bottom-4 z-[100] mx-auto w-fit max-w-[calc(100%-2rem)] rounded-lg bg-neutral-900 px-4 py-3 text-sm text-white shadow-lg dark:bg-neutral-100 dark:text-neutral-900';
+        document.body.appendChild(banner);
+    }
+
+    banner.textContent = i18n.global.t('clientLayout.offlineBanner');
+};
+
+window.addEventListener('offline', () => showOfflineStatus(true));
+window.addEventListener('online', () => showOfflineStatus(false));
+
+document.addEventListener('submit', (event) => {
+    if (!navigator.onLine) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showOfflineStatus(true);
+    }
+}, true);
+
+showOfflineStatus(!navigator.onLine);

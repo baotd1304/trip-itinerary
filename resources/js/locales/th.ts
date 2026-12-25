@@ -58,6 +58,7 @@ export default {
         toggleAppearance: 'สลับธีมสว่าง/มืด',
         installPwa: 'ติดตั้งแอป',
         installIosInstructions: 'แตะปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"',
+        offlineBanner: 'ออฟไลน์อยู่ - ใช้ได้เฉพาะข้อมูลที่บันทึกไว้; การบันทึกข้อมูลยังไม่สามารถใช้งานชั่วคราว',
         adminDashboard: 'แดชบอร์ดผู้ดูแลระบบ',
         settings: 'การตั้งค่า',
         logOut: 'ออกจากระบบ',
