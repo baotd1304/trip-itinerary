@@ -58,6 +58,7 @@ export default {
         toggleAppearance: 'Toggle light/dark appearance',
         installPwa: 'Install app',
         installIosInstructions: 'Tap Share in Safari, then choose "Add to Home Screen".',
+        offlineBanner: 'Offline - only cached data is available; write operations are temporarily unavailable.',
         adminDashboard: 'Admin dashboard',
         settings: 'Settings',
         logOut: 'Log out',

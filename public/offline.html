@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#171717">
+        <title>Trip Iti - Offline</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+                font-family: system-ui, sans-serif;
+            }
+
+            body {
+                min-height: 100vh;
+                margin: 0;
+                display: grid;
+                place-items: center;
+                background: #f5f5f5;
+                color: #171717;
+            }
+
+            main {
+                max-width: 28rem;
+                margin: 1rem;
+                padding: 2rem;
+                text-align: center;
+                border: 1px solid #e5e5e5;
+                border-radius: 1rem;
+                background: white;
+                box-shadow: 0 10px 30px rgb(0 0 0 / 8%);
+            }
+
+            h1 {
+                margin-top: 0;
+            }
+
+            button {
+                border: 0;
+                border-radius: 0.5rem;
+                padding: 0.75rem 1rem;
+                background: #171717;
+                color: white;
+                cursor: pointer;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                body {
+                    background: #171717;
+                    color: #fafafa;
+                }
+
+                main {
+                    border-color: #262626;
+                    background: #262626;
+                }
+
+                button {
+                    background: #fafafa;
+                    color: #171717;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1 id="offline-title">Ban dang ngoai tuyen</h1>
+            <p id="offline-description">Du lieu da truy cap truoc do van co the xem lai. Thao tac ghi du lieu tam thoi khong kha dung.</p>
+            <button id="offline-retry" type="button">Thu lai ket noi</button>
+        </main>
+        <script>
+            const translations = {
+                vi: {
+                    title: 'Bạn đang ngoại tuyến',
+                    description: 'Dữ liệu đã truy cập trước đó vẫn có thể xem lại. Thao tác ghi dữ liệu tạm thời không khả dụng.',
+                    retry: 'Thử lại kết nối',
+                },
+                en: {
+                    title: 'You are offline',
+                    description: 'Previously accessed data may still be available. Writing data is temporarily unavailable.',
+                    retry: 'Retry connection',
+                },
+                th: {
+                    title: 'คุณออฟไลน์อยู่',
+                    description: 'ข้อมูลที่เข้าถึงก่อนหน้ายังคงดูได้ การบันทึกข้อมูลใช้ไม่ได้ชั่วคราว',
+                    retry: 'ลองเชื่อมต่ออีกครั้ง',
+                },
+            };
+
+            const savedLocale = window.localStorage.getItem('app_locale');
+            const locale = ['vi', 'en', 'th'].includes(savedLocale) ? savedLocale : 'vi';
+            const text = translations[locale];
+
+            document.documentElement.lang = locale;
+            document.title = `Trip Iti - ${text.title}`;
+            document.querySelector('#offline-title').textContent = text.title;
+            document.querySelector('#offline-description').textContent = text.description;
+            document.querySelector('#offline-retry').textContent = text.retry;
+            document.querySelector('#offline-retry').addEventListener('click', () => window.location.reload());
+        </script>
+    </body>
+</html>
