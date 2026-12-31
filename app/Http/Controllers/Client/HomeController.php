@@ -30,8 +30,8 @@ class HomeController extends Controller
         return Inertia::render('client/Home', [
             'trips'    => $trips,
             'cars'     => Car::where('is_active', 1)->get(),
-            'advisors' => User::role('advisor')->get(['id', 'name']),
-            'drivers'  => User::role('driver')->get(['id', 'name']),
+            'advisors' => User::role('advisor')->orderBy('id')->get(['id', 'name']),
+            'drivers'  => User::role('driver')->orderBy('id')->get(['id', 'name']),
         ]);
     }
 }

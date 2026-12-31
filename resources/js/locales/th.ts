@@ -86,6 +86,7 @@ export default {
     adminSidebar: {
         group: 'เมนูนำทาง',
         dashboard: 'ภาพรวม',
+        calendar: 'ปฏิทิน',
         users: 'ผู้ใช้',
         cars: 'รถยนต์',
         trips: 'การเดินทาง',
@@ -93,6 +94,25 @@ export default {
         tripExport: 'ส่งออกการเดินทาง',
         expenses: 'ค่าใช้จ่าย',
         clientHome: 'หน้าลูกค้า',
+    },
+    adminCalendar: {
+        title: 'ปฏิทินรถยนต์',
+        vehicle: 'รถยนต์',
+        free: 'ว่าง',
+        advisor: 'ที่ปรึกษา',
+        driver: 'ผู้ขับขี่',
+        previousWeek: 'สัปดาห์ก่อน',
+        nextWeek: 'สัปดาห์ถัดไป',
+        thisWeek: 'สัปดาห์นี้',
+        quickRange: 'เลือกสัปดาห์',
+        allVehicles: 'รถยนต์ทั้งหมด',
+        filterVehicle: 'กรองรถยนต์',
+        sortBy: 'เรียงลำดับ',
+        status: {
+            pending: 'รอตรวจสอบ',
+            editing: 'กำลังแก้ไข',
+            confirmed: 'ยืนยันแล้ว',
+        },
     },
     home: {
         pageTitle: 'หน้าหลัก',

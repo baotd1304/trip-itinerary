@@ -40,6 +40,7 @@ export default {
     adminLayout: {
         breadcrumbs: {
             dashboard: 'Tổng quan',
+            calendar: 'Lịch',
             users: 'QL Người dùng',
             cars: 'QL Xe',
             trips: 'QL Chuyến đi',
@@ -88,6 +89,7 @@ export default {
     adminSidebar: {
         group: 'Điều hướng',
         dashboard: 'Tổng quan',
+        calendar: 'Lịch',
         users: 'Người dùng',
         cars: 'Xe',
         trips: 'Chuyến đi',
@@ -95,6 +97,25 @@ export default {
         tripExport: 'Xuất chuyến đi',
         expenses: 'Chi phí',
         clientHome: 'Trang khách hàng',
+    },
+    adminCalendar: {
+        title: 'Lịch xe',
+        vehicle: 'Xe',
+        free: 'Free',
+        advisor: 'Cố vấn',
+        driver: 'Tài xế',
+        previousWeek: 'Tuần trước',
+        nextWeek: 'Tuần sau',
+        thisWeek: 'Tuần hiện tại',
+        quickRange: 'Chọn tuần',
+        allVehicles: 'Tất cả xe',
+        filterVehicle: 'Lọc xe',
+        sortBy: 'Sắp xếp',
+        status: {
+            pending: 'Chờ duyệt',
+            editing: 'Đang chỉnh sửa',
+            confirmed: 'Đã xác nhận',
+        },
     },
     home: {
         pageTitle: 'Trang chủ',

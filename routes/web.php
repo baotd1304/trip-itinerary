@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AccessControlController;
+use App\Http\Controllers\Admin\CalendarController;
 use App\Http\Controllers\Admin\CarController;
 use App\Http\Controllers\Admin\CloudinaryUploadController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -80,6 +81,7 @@ Route::middleware(['auth', 'role:driver|advisor|admin|editor|manager'])->group(f
 Route::prefix('/admin')->middleware(['auth', 'role:admin|manager|editor'])->name('admin.')
     ->group(function () {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::get('/calendar', CalendarController::class)->name('calendar');
 
         /* ---------- Users CRUD ---------- */
         Route::get('users', [UserController::class, 'index'])

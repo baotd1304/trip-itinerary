@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { ArrowLeftToLine , LayoutGrid, Users, Car, Tickets, BanknoteArrowDown   } from '@lucide/vue';
+import {
+    ArrowLeftToLine,
+    CalendarDays,
+    LayoutGrid,
+    Users,
+    Car,
+    Tickets,
+    BanknoteArrowDown,
+} from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppLogo from '@/components/AppLogo.vue';
@@ -28,6 +36,11 @@ const mainNavItems = computed<NavItem[]>(() => [
         title: t('adminSidebar.dashboard'),
         href: admin.dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: t('adminSidebar.calendar'),
+        href: admin.calendar(),
+        icon: CalendarDays,
     },
     {
         title: t('adminSidebar.users'),

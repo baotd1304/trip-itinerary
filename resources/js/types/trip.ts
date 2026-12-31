@@ -2,21 +2,51 @@ export type TripStatus = 'pending' | 'editing' | 'confirmed' | 'rejected';
 export type DialogMode = 'create' | 'edit' | 'view';
 
 export type TripActionType =
-    | 'view' | 'edit' | 'delete'
-    | 'request-reopen' | 'approve-reopen' | 'reject-reopen'
-    | 'confirm' | 'reject';
+    | 'view'
+    | 'edit'
+    | 'delete'
+    | 'request-reopen'
+    | 'approve-reopen'
+    | 'reject-reopen'
+    | 'confirm'
+    | 'reject';
 
-export interface PersonRef { id: number; name: string }
-export interface Car { id: number; license_plate: string; is_active: boolean }
-export interface Advisor { id: number; name: string }
-export interface Driver { id: number; name: string }
-export interface TripImage { id: number; url: string; public_id: string }
-export interface PaginationLink { url: string | null; label: string; active: boolean }
+export interface PersonRef {
+    id: number;
+    name: string;
+}
+export interface Car {
+    id: number;
+    license_plate: string;
+    is_active: boolean;
+}
+export interface Advisor {
+    id: number;
+    name: string;
+}
+export interface Driver {
+    id: number;
+    name: string;
+}
+export interface TripImage {
+    id: number;
+    url: string;
+    public_id: string;
+}
+export interface PaginationLink {
+    url: string | null;
+    label: string;
+    active: boolean;
+}
 
 export interface TripExpense {
-    id: number; trip_id: number; overtime: number;
-    toll_fee: number; airport_fee: number;
-    is_overnight: boolean; is_holiday: boolean;
+    id: number;
+    trip_id: number;
+    overtime: number;
+    toll_fee: number;
+    airport_fee: number;
+    is_overnight: boolean;
+    is_holiday: boolean;
 }
 
 export interface ReopenRequest {
@@ -31,13 +61,18 @@ export interface ReopenRequest {
 }
 
 export interface TripAbilities {
-    update: boolean; delete: boolean;
-    requestReopen: boolean; review: boolean; reviewReopen: boolean;
+    update: boolean;
+    delete: boolean;
+    requestReopen: boolean;
+    review: boolean;
+    reviewReopen: boolean;
 }
 
 export interface Trip {
     [x: string]: any;
     id: number;
+    advisor_id?: number | null;
+    driver_id?: number | null;
     advisor?: PersonRef | null;
     driver?: PersonRef | null;
     car_id: number;

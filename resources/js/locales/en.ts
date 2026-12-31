@@ -38,6 +38,7 @@ export default {
     adminLayout: {
         breadcrumbs: {
             dashboard: 'Dashboard',
+            calendar: 'Calendar',
             users: 'Users Management',
             cars: 'Cars Management',
             trips: 'Trips Management',
@@ -86,6 +87,7 @@ export default {
     adminSidebar: {
         group: 'Navigation',
         dashboard: 'Dashboard',
+        calendar: 'Calendar',
         users: 'Users',
         cars: 'Cars',
         trips: 'Trips',
@@ -93,6 +95,25 @@ export default {
         tripExport: 'Export trips',
         expenses: 'Expenses',
         clientHome: 'Client home',
+    },
+    adminCalendar: {
+        title: 'Vehicle calendar',
+        vehicle: 'Vehicle',
+        free: 'Free',
+        advisor: 'Advisor',
+        driver: 'Driver',
+        previousWeek: 'Previous week',
+        nextWeek: 'Next week',
+        thisWeek: 'This week',
+        quickRange: 'Select week',
+        allVehicles: 'All vehicles',
+        filterVehicle: 'Filter vehicle',
+        sortBy: 'Sort',
+        status: {
+            pending: 'Pending',
+            editing: 'Editing',
+            confirmed: 'Confirmed',
+        },
     },
     home: {
         pageTitle: 'Home',
