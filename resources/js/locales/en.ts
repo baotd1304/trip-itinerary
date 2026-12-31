@@ -57,8 +57,10 @@ export default {
         register: 'Register',
         toggleAppearance: 'Toggle light/dark appearance',
         installPwa: 'Install app',
-        installIosInstructions: 'Tap Share in Safari, then choose "Add to Home Screen".',
-        offlineBanner: 'Offline - only cached data is available; write operations are temporarily unavailable.',
+        installIosInstructions:
+            'Tap Share in Safari, then choose "Add to Home Screen".',
+        offlineBanner:
+            'Offline - only cached data is available; write operations are temporarily unavailable.',
         adminDashboard: 'Admin dashboard',
         settings: 'Settings',
         logOut: 'Log out',
@@ -469,14 +471,16 @@ export default {
         empty: 'You have no notifications.',
         generic: 'You have a new notification.',
         trip: {
-            submitted: 'Trip #{id} is awaiting your review.',
-            confirmed: 'Trip #{id} was confirmed.',
-            rejected: 'Trip #{id} was rejected and needs changes.',
-            reopened: 'Trip #{id} was unlocked for editing.',
+            submitted: 'Trip #{id} on {day} is awaiting your review.',
+            confirmed: 'Trip #{id} on {day} was confirmed.',
+            rejected: 'Trip #{id} on {day} was rejected and needs changes.',
+            reopened: 'Trip #{id} on {day} was unlocked for editing.',
             reopenSubmitted:
-                'A reopen request for trip #{id} is awaiting review.',
-            reopenApproved: 'The reopen request for trip #{id} was approved.',
-            reopenRejected: 'The reopen request for trip #{id} was rejected.',
+                'A reopen request for trip #{id} on {day} is awaiting review.',
+            reopenApproved:
+                'The reopen request for trip #{id} on {day} was approved.',
+            reopenRejected:
+                'The reopen request for trip #{id} on {day} was rejected.',
         },
         user: {
             created: 'Your account has been created.',
@@ -485,6 +489,81 @@ export default {
             emailVerified: 'Your email has been verified.',
             accessUpdated:
                 'Your roles or access permissions have been updated.',
+        },
+    },
+
+    settings: {
+        title: 'Settings',
+        description: 'Manage your profile and account settings',
+        profile: 'Profile',
+        security: 'Security',
+        appearance: 'Appearance',
+        account: {
+            title: 'Account settings',
+            password: {
+                show: 'Show password',
+                hide: 'Hide password',
+            },
+            profile: {
+                title: 'Profile',
+                description: 'Update your name and email address',
+                name: 'Name',
+                namePlaceholder: 'Full name',
+                email: 'Email address',
+                emailPlaceholder: 'Email address',
+                unverified: 'Your email address is unverified.',
+                resend: 'Click here to re-send the verification email.',
+                verificationSent:
+                    'A new verification link has been sent to your email address.',
+                save: 'Save',
+            },
+            security: {
+                title: 'Update password',
+                description:
+                    'Ensure your account is using a long, random password to stay secure',
+                currentPassword: 'Current password',
+                newPassword: 'New password',
+                confirmPassword: 'Confirm password',
+                save: 'Save',
+            },
+            appearance: {
+                title: 'Appearance settings',
+                description: 'Update the appearance settings for your account',
+                light: 'Light',
+                dark: 'Dark',
+                system: 'System',
+            },
+            delete: {
+                title: 'Delete account',
+                description: 'Delete your account and all of its resources',
+                warning: 'Warning',
+                caution: 'Please proceed with caution, this cannot be undone.',
+                button: 'Delete account',
+                confirmTitle: 'Are you sure you want to delete your account?',
+                confirmDescription:
+                    'Once your account is deleted, all of its resources and data will also be permanently deleted. Please enter your password to confirm.',
+                password: 'Password',
+                cancel: 'Cancel',
+                confirm: 'Delete account',
+            },
+        },
+        push: {
+            title: 'Push notifications',
+            description:
+                'Receive notifications on your phone even when the app is closed.',
+            enable: 'Enable notifications',
+            disable: 'Disable notifications',
+            test: 'Send test notification',
+            unsupported:
+                'Push notifications are not supported by this browser or device.',
+            missingKeys: 'The server VAPID keys are missing.',
+            permissionDenied: 'Notification permission was denied.',
+            enabled: 'Push notifications are enabled.',
+            disabled: 'Push notifications are disabled.',
+            enableFailed: 'Could not enable push notifications.',
+            disableFailed: 'Could not disable push notifications.',
+            testSent: 'Test notification sent.',
+            testFailed: 'Could not send the test notification.',
         },
     },
 

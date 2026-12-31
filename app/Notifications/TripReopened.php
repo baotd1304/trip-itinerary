@@ -3,13 +3,16 @@
 namespace App\Notifications;
 
 use App\Models\Trip;
+use App\Notifications\Concerns\SendsWebPush;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
 
 class TripReopened extends Notification
 {
     use Queueable;
+    use SendsWebPush;
 
     public function __construct(private readonly Trip $trip) {}
 
@@ -18,7 +21,7 @@ class TripReopened extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', WebPushChannel::class];
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -37,7 +40,7 @@ class TripReopened extends Notification
         return [
             'type' => 'trip_reopened',
             'title_key' => 'notifications.trip.reopened',
-            'title_params' => ['id' => $this->trip->id],
+            'title_params' => $this->tripDayParams($this->trip),
             'url' => route('client.trips.index'),
         ];
     }

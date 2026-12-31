@@ -3,13 +3,15 @@
 namespace App\Notifications;
 
 use App\Models\Trip;
+use App\Notifications\Concerns\SendsWebPush;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
 
 class TripReviewed extends Notification
 {
-    use Queueable;
+    use Queueable, SendsWebPush;
 
     /**
      * Create a new notification instance.
@@ -23,7 +25,7 @@ class TripReviewed extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', WebPushChannel::class];
     }
 
     /**
@@ -51,7 +53,7 @@ class TripReviewed extends Notification
             'title_key' => $confirmed
                 ? 'notifications.trip.confirmed'
                 : 'notifications.trip.rejected',
-            'title_params' => ['id' => $this->trip->id],
+            'title_params' => $this->tripDayParams($this->trip),
             'details' => $this->trip->reject_reason,
             'url' => route('client.trips.index'),
         ];
