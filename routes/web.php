@@ -193,6 +193,10 @@ Route::post('/locale', function (Request $request) {
 
     session(['locale' => $locale]);
 
+    if ($request->user()) {
+        $request->user()->update(['locale' => $locale]);
+    }
+
     return back();
 })->name('locale.switch');
 

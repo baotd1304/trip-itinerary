@@ -3,13 +3,15 @@
 namespace App\Notifications;
 
 use App\Models\TripReopenRequest;
+use App\Notifications\Concerns\SendsWebPush;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
 
 class ReopenRequestSubmitted extends Notification
 {
-    use Queueable;
+    use Queueable, SendsWebPush;
 
     /**
      * Create a new notification instance.
@@ -23,7 +25,7 @@ class ReopenRequestSubmitted extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['database', 'mail'];
+        return ['database', 'mail', WebPushChannel::class];
     }
 
     /**
@@ -44,10 +46,12 @@ class ReopenRequestSubmitted extends Notification
      */
     public function toArray(object $notifiable): array
     {
+        $this->request->loadMissing('trip');
+
         return [
             'type' => 'reopen_request_submitted',
             'title_key' => 'notifications.trip.reopenSubmitted',
-            'title_params' => ['id' => $this->request->trip_id],
+            'title_params' => $this->tripDayParams($this->request->trip),
             'details' => $this->request->reason,
             'url' => route('client.trips.index'),
         ];

@@ -3,10 +3,14 @@
 namespace App\Notifications;
 
 use App\Models\Trip;
+use App\Notifications\Concerns\SendsWebPush;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
 
 class TripSubmitted extends Notification
 {
+    use SendsWebPush;
+
     public function __construct(private readonly Trip $trip) {}
 
     /**
@@ -14,7 +18,7 @@ class TripSubmitted extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', WebPushChannel::class];
     }
 
     /**
@@ -25,7 +29,7 @@ class TripSubmitted extends Notification
         return [
             'type' => 'trip_submitted',
             'title_key' => 'notifications.trip.submitted',
-            'title_params' => ['id' => $this->trip->id],
+            'title_params' => $this->tripDayParams($this->trip),
             'url' => route('client.trips.index', ['status' => Trip::STATUS_PENDING]),
         ];
     }

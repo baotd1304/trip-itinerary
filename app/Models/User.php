@@ -12,12 +12,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use NotificationChannels\WebPush\HasPushSubscriptions;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
  * @property int $id
  * @property string $name
  * @property string $email
+ * @property string $locale
  * @property string|null $phone
  * @property bool $is_active
  * @property int|null $created_by
@@ -31,17 +33,17 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $updated_at
  */
 #[Fillable([
-    'name', 'email', 'phone', 'is_active',
-    'created_by', 'email_verified_at', 'password'
-    ])]
+    'name', 'email', 'locale', 'phone', 'is_active',
+    'created_by', 'email_verified_at', 'password',
+])]
 #[Hidden([
     'password', 'two_factor_secret',
-    'two_factor_recovery_codes', 'remember_token'
-    ])]
+    'two_factor_recovery_codes', 'remember_token',
+])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasRoles, Notifiable;
+    use HasFactory, HasPushSubscriptions, HasRoles, Notifiable;
 
     /**
      * Get the attributes that should be cast.

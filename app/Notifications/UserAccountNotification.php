@@ -3,10 +3,14 @@
 namespace App\Notifications;
 
 use App\Models\User;
+use App\Notifications\Concerns\SendsWebPush;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
 
 class UserAccountNotification extends Notification
 {
+    use SendsWebPush;
+
     public function __construct(
         private readonly string $event,
         private readonly User $user,
@@ -17,7 +21,7 @@ class UserAccountNotification extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', WebPushChannel::class];
     }
 
     /**

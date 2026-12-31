@@ -59,8 +59,10 @@ export default {
         register: 'Đăng ký',
         toggleAppearance: 'Đổi giao diện sáng/tối',
         installPwa: 'Cài đặt ứng dụng',
-        installIosInstructions: 'Nhấn nút Chia sẻ trên Safari, sau đó chọn "Thêm vào màn hình chính".',
-        offlineBanner: 'Đang ngoại tuyến - chỉ có dữ liệu đã lưu trong bộ nhớ đệm; thao tác ghi tạm thời không khả dụng.',
+        installIosInstructions:
+            'Nhấn nút Chia sẻ trên Safari, sau đó chọn "Thêm vào màn hình chính".',
+        offlineBanner:
+            'Đang ngoại tuyến - chỉ có dữ liệu đã lưu trong bộ nhớ đệm; thao tác ghi tạm thời không khả dụng.',
         adminDashboard: 'Trang quản trị',
         settings: 'Cài đặt',
         logOut: 'Đăng xuất',
@@ -476,13 +478,16 @@ export default {
         empty: 'Bạn chưa có thông báo nào.',
         generic: 'Bạn có thông báo mới.',
         trip: {
-            submitted: 'Chuyến #{id} đang chờ bạn duyệt.',
-            confirmed: 'Chuyến #{id} đã được xác nhận.',
-            rejected: 'Chuyến #{id} bị từ chối và cần chỉnh sửa.',
-            reopened: 'Chuyến #{id} đã được mở khóa để chỉnh sửa.',
-            reopenSubmitted: 'Có yêu cầu mở khóa chuyến #{id} đang chờ duyệt.',
-            reopenApproved: 'Yêu cầu mở khóa chuyến #{id} đã được duyệt.',
-            reopenRejected: 'Yêu cầu mở khóa chuyến #{id} đã bị từ chối.',
+            submitted: 'Chuyến #{id} ngày {day} đang chờ bạn duyệt.',
+            confirmed: 'Chuyến #{id} ngày {day} đã được xác nhận.',
+            rejected: 'Chuyến #{id} ngày {day} bị từ chối và cần chỉnh sửa.',
+            reopened: 'Chuyến #{id} ngày {day} đã được mở khóa để chỉnh sửa.',
+            reopenSubmitted:
+                'Có yêu cầu mở khóa chuyến #{id} ngày {day} đang chờ duyệt.',
+            reopenApproved:
+                'Yêu cầu mở khóa chuyến #{id} ngày {day} đã được duyệt.',
+            reopenRejected:
+                'Yêu cầu mở khóa chuyến #{id} ngày {day} đã bị từ chối.',
         },
         user: {
             created: 'Tài khoản của bạn đã được tạo.',
@@ -491,6 +496,80 @@ export default {
             emailVerified: 'Email của bạn đã được xác minh.',
             accessUpdated:
                 'Vai trò hoặc quyền truy cập của bạn đã được cập nhật.',
+        },
+    },
+
+    settings: {
+        title: 'Cài đặt',
+        description: 'Quản lý hồ sơ và cài đặt tài khoản',
+        profile: 'Hồ sơ',
+        security: 'Bảo mật',
+        appearance: 'Giao diện',
+        account: {
+            title: 'Cài đặt tài khoản',
+            password: {
+                show: 'Hiện mật khẩu',
+                hide: 'Ẩn mật khẩu',
+            },
+            profile: {
+                title: 'Hồ sơ',
+                description: 'Cập nhật tên và địa chỉ email',
+                name: 'Tên',
+                namePlaceholder: 'Họ và tên',
+                email: 'Địa chỉ email',
+                emailPlaceholder: 'Địa chỉ email',
+                unverified: 'Địa chỉ email của bạn chưa được xác minh.',
+                resend: 'Nhấn vào đây để gửi lại email xác minh.',
+                verificationSent: 'Đã gửi email xác minh mới.',
+                save: 'Lưu',
+            },
+            security: {
+                title: 'Cập nhật mật khẩu',
+                description:
+                    'Đảm bảo tài khoản sử dụng mật khẩu dài, ngẫu nhiên và bảo mật',
+                currentPassword: 'Mật khẩu hiện tại',
+                newPassword: 'Mật khẩu mới',
+                confirmPassword: 'Xác nhận mật khẩu',
+                save: 'Lưu',
+            },
+            appearance: {
+                title: 'Cài đặt giao diện',
+                description: 'Cập nhật giao diện cho tài khoản',
+                light: 'Sáng',
+                dark: 'Tối',
+                system: 'Hệ thống',
+            },
+            delete: {
+                title: 'Xóa tài khoản',
+                description: 'Xóa tài khoản và toàn bộ dữ liệu liên quan',
+                warning: 'Cảnh báo',
+                caution: 'Hãy thận trọng, hành động này không thể hoàn tác.',
+                button: 'Xóa tài khoản',
+                confirmTitle: 'Bạn có chắc chắn muốn xóa tài khoản?',
+                confirmDescription:
+                    'Sau khi xóa tài khoản, toàn bộ dữ liệu liên quan cũng sẽ bị xóa vĩnh viễn. Hãy nhập mật khẩu để xác nhận.',
+                password: 'Mật khẩu',
+                cancel: 'Hủy',
+                confirm: 'Xóa tài khoản',
+            },
+        },
+        push: {
+            title: 'Thông báo đẩy',
+            description:
+                'Nhận thông báo trên điện thoại ngay cả khi không mở ứng dụng.',
+            enable: 'Bật thông báo',
+            disable: 'Tắt thông báo',
+            test: 'Gửi thông báo thử',
+            unsupported:
+                'Trình duyệt hoặc thiết bị của bạn chưa hỗ trợ thông báo đẩy.',
+            missingKeys: 'Thiếu khóa VAPID của máy chủ.',
+            permissionDenied: 'Bạn đã từ chối quyền thông báo.',
+            enabled: 'Đã bật thông báo đẩy.',
+            disabled: 'Đã tắt thông báo đẩy.',
+            enableFailed: 'Không thể bật thông báo đẩy.',
+            disableFailed: 'Không thể tắt thông báo đẩy.',
+            testSent: 'Đã gửi thông báo thử.',
+            testFailed: 'Không thể gửi thông báo thử.',
         },
     },
 
